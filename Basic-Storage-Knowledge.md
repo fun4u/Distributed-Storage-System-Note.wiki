@@ -2,9 +2,9 @@
 IOPS，IO per second
  
 # 磁盘读写速度：
-           SATA          SSD
-Read       250MB/s     750MB/s
-Write      200MB/s     750MB/s
+*             SATA         SSD
+* Read       250MB/s     750MB/s
+* Write      200MB/s     750MB/s
 各种类型的传输接口协议：SATA/NAS/PCIE/NVMe
 
 # Latency与throughoutput:
