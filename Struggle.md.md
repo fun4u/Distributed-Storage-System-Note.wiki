@@ -6,17 +6,17 @@
            
 `MIT6.824`
  * Lesson1: Introduction
-几个关键字: Performance / Fault Tolerance / Consistency / Scalabilty
+```
+        几个关键字: Performance / Fault Tolerance / Consistency / Scalabilty
         以Map-Reduce论文为例，需要从上面几个角度考虑一些基本问题
         Scales Well， 基本是线性扩展
         Performance，瓶颈在哪里? Swithch Bandwith？ 可以将计算local / local disk instead of GFS
-        Fault Tolerance, Master出错？ 做一些HA的策略    Worker出错? 断点Rerun， 或者网络出错？ 超时重做。还有一些细节问题， 比如负载如何均衡？
+        Fault Tolerance, Master出错？ 做一些HA的策略    Worker出错? 断点Rerun，或者网络出错？ 超时重做。还有一些细节问题， 比如负载如何均衡？
         培养一下分布式设计思考问题的习惯， 课后扔了一个用Go来设计MR库的Project。 MIT牛逼。
+```
 
-* Lesson3:
-        GFS
+* Lesson3: GFS
     
-   
    
 `大规模分布式存储系统`
 
@@ -30,7 +30,7 @@
 
 `其他`:
 *  `一些关于SSD的理解`
-    看了吴忠杰老师关于SSD的pdf， 对SSD的特性以及从更底层的层次理解
+```    看了吴忠杰老师关于SSD的pdf， 对SSD的特性以及从更底层的层次理解
     SSD的出现带来的最大优势在于规避了传统HDD的随机读带来的IO开销过大问题，
     然而SSD本身由于在写page之前，需要擦除block的内容，带来所谓的写放大问题。
 
@@ -43,6 +43,7 @@
     所以这里采用了将Key和Value分开存储的方式。 Key放在LSM中，因为Key的数据量相对来说比较小，所以放在LSM中查询速度会相对比较快(sstable相对分级也会少)。
     而Value这部分数据比较多，可以采用log的形式(这里摒弃了log与data双写的策略)顺序写到SSD中去。可以看到其实也是做了个trade-off，将减小的数据放到LSM中去。
     这样可以获得LSM对key在随机写时带来的良好收益。
+```
 
 *  ` 何登成老师的文章`
     http://hedengcheng.com/?p=892#_Toc415239471
