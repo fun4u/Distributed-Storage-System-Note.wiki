@@ -4,8 +4,8 @@
         * 看完相关的Paper
         
            
-` MIT6.824`
-    * Lesson1: 
+`MIT6.824`
+ * Lesson1: 
         Introduction
         几个关键字: Performance / Fault Tolerance / Consistency / Scalabilty
         以Map-Reduce论文为例，需要从上面几个角度考虑一些基本问题
@@ -14,8 +14,7 @@
         Fault Tolerance, Master出错？ 做一些HA的策略    Worker出错? 断点Rerun， 或者网络出错？ 超时重做  还有一些细节问题， 比如负载如何均衡？
         培养一下分布式设计思考问题的习惯， 课后扔了一个用Go来设计MR库的Project。 MIT牛逼。
 
-
-    * Lession3:
+* Lesson3:
         GFS
     
    
