@@ -5,7 +5,7 @@
         
            
 `MIT6.824`
- * Lesson1: Introduction
+ * Lesson1: Introduction<br>
         几个关键字: Performance / Fault Tolerance / Consistency / Scalabilty
         以Map-Reduce论文为例，需要从上面几个角度考虑一些基本问题
         Scales Well， 基本是线性扩展
@@ -13,7 +13,7 @@
         Fault Tolerance, Master出错？ 做一些HA的策略    Worker出错? 断点Rerun，或者网络出错？ 超时重做。还有一些细节问题， 比如负载如何均衡？
         培养一下分布式设计思考问题的习惯， 课后扔了一个用Go来设计MR库的Project。 MIT牛逼。
 
-* Lesson3: GFS
+* Lesson3: GFS<br>
     
    
 `大规模分布式存储系统`
@@ -42,7 +42,7 @@
     而Value这部分数据比较多，可以采用log的形式(这里摒弃了log与data双写的策略)顺序写到SSD中去。可以看到其实也是做了个trade-off，将减小的数据放到LSM中去。
     这样可以获得LSM对key在随机写时带来的良好收益。
 
-*  ` 何登成老师的文章`
+*  ` 何登成老师的文章`<br>
     http://hedengcheng.com/?p=892#_Toc415239471
     理论上来说，这篇文章只能算一个入门。 但是感觉现在脑子里有多个分布式系统的基本理论，然而还没有完全落地。 所以争取多总结早点内化沉淀这些知识。
     何老师本身是研究数据库内核的，所以考虑这些问题基本上还是以分布式数据库作为出发点。
@@ -66,7 +66,7 @@
         正常做法，就是让原Master来从原Slave做数据新的同步呀。
         这种叫做日志对齐， 任何做数据同步的集群都要做的。
       
-* 关于page Cache与BufferCache
+* 关于page Cache与BufferCache<br>
        我的理解是BufferCache是针对于磁盘块数据缓存而言
        补充说一点Linux内核的基础知识， 对于read/write等系统调用， 首先数据会从磁盘块调用到内核缓冲区， 这里我理解的是bufferCache,之后再从BufferCache调到用户空间。 
        Direct-IO其实可以理解为不需要这个Cache了, 很多系统会这样做，因为这个Cache是有好处(文件预读利用局部性)，但是掉电之后反而会带来一致性的问题。（没有能及时flush到磁盘上。
