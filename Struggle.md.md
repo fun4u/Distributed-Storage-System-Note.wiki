@@ -5,9 +5,8 @@
         
            
 `MIT6.824`
- * Lesson1: 
-        Introduction
-        几个关键字: Performance / Fault Tolerance / Consistency / Scalabilty
+ * Lesson1: Introduction
+几个关键字: Performance / Fault Tolerance / Consistency / Scalabilty
         以Map-Reduce论文为例，需要从上面几个角度考虑一些基本问题
         Scales Well， 基本是线性扩展
         Performance，瓶颈在哪里? Swithch Bandwith？ 可以将计算local / local disk instead of GFS
