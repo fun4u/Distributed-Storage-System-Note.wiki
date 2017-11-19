@@ -12,6 +12,7 @@
         Performance，瓶颈在哪里? Swithch Bandwith？ 可以将计算local / local disk instead of GFS
         Fault Tolerance, Master出错？ 做一些HA的策略    Worker出错? 断点Rerun，或者网络出错？ 超时重做。还有一些细节问题， 比如负载如何均衡？
         培养一下分布式设计思考问题的习惯， 课后扔了一个用Go来设计MR库的Project。 MIT牛逼。
+        有一点非常重要， 对系统的大部分参数要有了解。 cpu，memory, disk, network常见参数，比如SATA/SAS, SSD的read/write性能。然后就能得到整个系统的瓶颈。          
 
 * Lesson3: GFS<br>
     
