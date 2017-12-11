@@ -68,6 +68,21 @@
        补充说一点Linux内核的基础知识， 对于read/write等系统调用， 首先数据会从磁盘块调用到内核缓冲区， 这里我理解的是bufferCache,之后再从BufferCache调到用户空间。<br> 
        Direct-IO其实可以理解为不需要这个Cache了, 很多系统会这样做，因为这个Cache是有好处(文件预读利用局部性)，但是掉电之后反而会带来一致性的问题。（没有能及时flush到磁盘上。<br>
 
+
+* 论文: Oceanbase内存事务引擎       
+       * 对NVMe的理解
+       首先： SATA与PCIE是两种不同的总线标准，
+       SATA(Serial ATA)是从IDE/ATA发展而来， SAS是Serial SCSI
+       SATA其实有两种模式， 一种是传统的模式，另外一种叫AHCI模式。
+       出现ssd之后， 最早期是用AHCI比较多。
+       后来出现PCIe之后， 开始大力发展基于PCIe的NVMe接口模式来连接ssd.
+       NVMe的一大优势就是低延迟。这主要是因为流线型的存储堆栈，NVMe无需读取寄存器就可以发出命令。AHCI的每个命令都需要读取4个不可缓存寄存器，从而导致大
+       约2.5μs的额外延迟。
+       参考： https://forum.51nb.com/thread-1670848-1-1.html
+       
+       NVM跟NVMe完全是两个东西, NVM是not voltile memory, 是一种基于PCM/RRAM等介质的非易失性存储。
+       SSD基于nand flash比较多。NVM(PCM等)特点就是非易失性， 速度介于DRAM与SSD之间。 但是读写不均衡，写latency很大，比DRAM大很多。 功耗比较低。
+       而且NVM主要作为内存这样的字节设，与DRAM做混合存储(平行或者二级)。 ssd是块设备，DRAM是字节设备（按字节地址寻址).
     
 
 
