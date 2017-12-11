@@ -31,7 +31,7 @@
 
 
 
-`待解决`<br>
+*待解决<br>
     * CAS无锁编程
     * 对MVCC的使用还是有点懵逼
     * Zookeeper(ZAB选主的细节) -->6.824 check
