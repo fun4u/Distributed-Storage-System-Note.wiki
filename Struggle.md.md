@@ -98,3 +98,11 @@ LSM提交的log也好，或者是合并的写操作也好，当我需要写入�
 两者都能做多线程的互斥操作，原子操作的性能要好于锁。但是支持的范围不如锁。
 简单变量操作用atomic 代替 mutex.
 
+* Linux Storage Stack <br>
+对于做存储的人而言，无论是做哪一层，对Linux的存储协议栈要有一定了解。
+深入Linux内核 这本书讲的很清晰。
+Linux Storage，主要从上层到下层走，从VFS ->  File System  ->  Page Cache  -> Generic Block -> I/O Schedule -> Block Device Driver -> Block, 这个是对Linux传统的SAS接口而言的，驱动这一层分成SCSI三层，参考： http://blog.51cto.com/alanwu/1689131 <br>
+驱动层(I/O控制器) <-HBA-> (SAS, PCIE) -> 磁盘控制器。 如果下层接的是SSD，那么还需要FTL和SSD控制器， 当然这些属于SSD设备内部的东西。
+VFS，用来屏蔽下层的FS的差异，向应用层提供统一的接口，这里有四个概念， super block,  Inode, Dentry, File, 这些概念与FS层对应。<br>
+File System，说白了就是给你一些磁盘硬件，需要用软件来对这些磁盘管理，如何分区啊， 每一块是干啥用的啊等等，所以这一层其实是管理层， 是逻辑上对物理磁盘的管理，这一层不是硬件的概念。这一层有几个重要概念： 
+参考： https://tech.meituan.com/about-desk-io.html?hmsr=toutiao.io&utm_medium=toutiao.io&utm_source=toutiao.io?hmsr=toutiao.io&utm_medium=toutiao.io&utm_source=toutiao.io
